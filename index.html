@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rachid Bakkass — Web Developer</title>
+    <meta name="description" content="Portfolio of Rachid Bakkass, a web developer. Projects, services, experience, and contact." />
+    <meta property="og:title" content="Rachid Bakkass — Web Developer" />
+    <meta property="og:description" content="Projects, services, experience, and contact." />
+    <meta property="og:image" content="./images/profile.jpg.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Floating customize button -->
+    <button class="customize" id="customizeBtn" aria-label="Customize theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm9 4h-1.09a7.96 7.96 0 0 0-1.2-2.9l.77-.76a1 1 0 0 0 0-1.42l-1.4-1.4a1 1 0 0 0-1.42 0l-.76.77A7.96 7.96 0 0 0 13 3.09V2a1 1 0 0 0-2 0v1.09a7.96 7.96 0 0 0-2.9 1.2l-.76-.77a1 1 0 0 0-1.42 0L2.5 4.92a1 1 0 0 0 0 1.42l.77.76A7.96 7.96 0 0 0 3.09 11H2a1 1 0 1 0 0 2h1.09a7.96 7.96 0 0 0 1.2 2.9l-.77.76a1 1 0 0 0 0 1.42l1.4 1.4a1 1 0 0 0 1.42 0l.76-.77a7.96 7.96 0 0 0 2.9 1.2V22a1 1 0 1 0 2 0v-1.09a7.96 7.96 0 0 0 2.9-1.2l.76.77a1 1 0 0 0 1.42 0l1.4-1.4a1 1 0 0 0 0-1.42l-.77-.76a7.96 7.96 0 0 0 1.2-2.9H21a1 1 0 1 0 0-2Z"/></svg>
+      Customize
+    </button>
+
+    <!-- Simple theme panel -->
+    <div class="panel" id="panel" hidden>
+      <h4>Theme</h4>
+      <label>Primary <input type="color" id="colorPrimary" value="#0e2b4a"></label>
+      <label>Accent <input type="color" id="colorAccent" value="#e86f5c"></label>
+      <label>Light BG <input type="color" id="colorLight" value="#fbf4f2"></label>
+      <button id="resetTheme" class="btn-small" type="button">Reset</button>
+    </div>
+
+    <header class="site-header">
+      <nav class="container">
+        <a href="#" class="logo" aria-label="Home">RB</a>
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="themeToggle" class="btn-secondary" type="button">Theme</button></li>
+          <li>
+            <label class="sr-only" for="langSelect">Language</label>
+            <select id="langSelect" aria-label="Language">
+              <option value="en">EN</option>
+              <option value="fr">FR</option>
+              <option value="ar">AR</option>
+            </select>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- SOCIAL ICONS BAR (gradient + rounded outline icons) -->
+    <section class="social-bar">
+      <div class="container social-icons">
+        <!-- LinkedIn -->
+        <a class="s-icon" href="https://www.linkedin.com/in/rachid-bakkass-605b92190/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 7.5H3.56V21h3.38V7.5ZM5.25 3a2.06 2.06 0 1 0 0 4.12A2.06 2.06 0 0 0 5.25 3Zm6.31 7.1h-3.2V21h3.2v-6.2c0-1.64.98-2.7 2.45-2.7 1.44 0 2.2.97 2.2 2.7V21h3.3v-6.95c0-3.46-1.85-5.05-4.32-5.05-2.03 0-2.93 1.12-3.42 1.9h-.04l-.17-1.64Z"/></svg>
+        </a>
+        <!-- Email -->
+        <a class="s-icon" href="mailto:Rachid.bakkass@mail.com?subject=Hello%20Rachid" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2Zm0 6.236-8.553 5.132a1 1 0 0 1-1.054 0L2 10.236V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-7.764Z"/></svg>
+        </a>
+        <!-- X / Twitter -->
+        <a class="s-icon" href="https://x.com/" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.2l4.2 6.1L17.9 3H21l-7.3 9.3L20.7 21h-4.1l-4.7-6.9L7 21H3l7.6-9.9L4 3Z"/></svg>
+        </a>
+        <!-- GitHub -->
+        <a class="s-icon" href="https://github.com/Rachid-BA" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2 .7 2 1 .2 2.1-.8 2.1-.8-.3-.6-.5-1.2-.5-1.9 0-2 1.2-2.5 2.5-2.7-.9-.7-1.4-1.6-1.4-2.8 0-.6.2-1 .5-1.4-.1-.2-.6-1.3.1-2.8 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.9 5.6 17.9 6 17.9 6c.7 1.5.2 2.6.1 2.8.3.4.5.9.5 1.4 0 1.2-.5 2.1-1.4 2.8 1.3.2 2.5.7 2.5 2.7 0 1.5-.5 2.7-.5 3 0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a class="s-icon" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm6-1.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="hero container reveal">
+        <aside class="social-rail" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/rachid-bakkass-605b92190/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230e2b4a'%3E%3Cpath d='M6.94 7.5H3.56V21h3.38V7.5ZM5.25 3a2.06 2.06 0 1 0 0 4.12A2.06 2.06 0 0 0 5.25 3Zm6.31 7.1h-3.2V21h3.2v-6.2c0-1.64.98-2.7 2.45-2.7 1.44 0 2.2.97 2.2 2.7V21h3.3v-6.95c0-3.46-1.85-5.05-4.32-5.05-2.03 0-2.93 1.12-3.42 1.9h-.04l-.17-1.64Z'/%3E%3C/svg%3E" alt="" aria-hidden="true">
+          </a>
+          <a href="https://github.com/Rachid-BA" target="_blank" rel="noopener" aria-label="GitHub">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230e2b4a'%3E%3Cpath d='M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2 .7 2 1 .2 2.1-.8 2.1-.8-.3-.6-.5-1.2-.5-1.9 0-2 1.2-2.5 2.5-2.7-.9-.7-1.4-1.6-1.4-2.8 0-.6.2-1 .5-1.4-.1-.2-.6-1.3.1-2.8 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.9 5.6 17.9 6 17.9 6c.7 1.5.2 2.6.1 2.8.3.4.5.9.5 1.4 0 1.2-.5 2.1-1.4 2.8 1.3.2 2.5.7 2.5 2.7 0 1.5-.5 2.7-.5 3 0 .3.2.7.8.6A12 12 0 0 0 12 .5Z'/%3E%3C/svg%3E" alt="" aria-hidden="true">
+          </a>
+        </aside>
+
+        <div class="hero__text">
+          <h1 class="display" id="heroTitle">
+            I'm Web Developer<br>
+            <span class="accent">Rachid Bakkass</span>
+          </h1>
+          <p class="lead" id="heroSub">
+            I craft fast, accessible websites and apps. Multilingual (Arabic, English, French).
+          </p>
+          <div class="cta">
+            <a class="btn-primary" href="mailto:Rachid.bakkass@mail.com?subject=Contact%20from%20portfolio">Hire Me</a>
+            <a class="btn-ghost" href="#projects">See projects</a>
+          </div>
+        </div>
+
+        <div class="hero__image">
+          <img class="avatar-big" src="./images/profile.jpg.jpg" alt="Portrait photo of Rachid Bakkass" loading="eager">
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section light-bg reveal">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title">What Services I'm Providing</h2>
+            <p class="section-sub">Focused on clean UI, performance, and clear communication.</p>
+            <span class="section-underline"></span>
+          </header>
+
+          <div class="cards-3">
+            <article class="service-card">
+              <div class="icon-bubble"><span aria-hidden="true">💻</span></div>
+              <h3>Web Development</h3>
+              <p>Modern front-end with HTML, CSS, and JavaScript. Clean structure and accessibility first.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-bubble"><span aria-hidden="true">🧭</span></div>
+              <h3>UI/UX Basics</h3>
+              <p>Simple, intuitive layouts, responsive design, and good microcopy to guide users.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-bubble"><span aria-hidden="true">🌍</span></div>
+              <h3>Localization & Writing</h3>
+              <p>English–French–Arabic content and interface copy informed by my linguistics background.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section light-bg reveal">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title">Work Experience</h2>
+            <p class="section-sub">Projects and roles demonstrating my skills and growth.</p>
+            <span class="section-underline"></span>
+          </header>
+
+          <div class="exp-grid">
+            <article class="exp-card">
+              <h3>Web Developer</h3>
+              <p class="muted">2023–Present</p>
+              <p>Building personal and open-source projects to strengthen front-end fundamentals.</p>
+              <div class="pill">HTML/CSS/JS</div>
+            </article>
+
+            <article class="exp-card">
+              <h3>Technical Writing & Localization</h3>
+              <p class="muted">Ongoing</p>
+              <p>Clear documentation and multilingual content leveraging English studies & Arabic/French fluency.</p>
+              <div class="pill">EN • FR • AR</div>
+            </article>
+
+            <article class="exp-card">
+              <h3>IT & Office Tools</h3>
+              <p class="muted">Background</p>
+              <p>Windows, Word, Excel, PowerPoint, and Internet tools — supporting productivity and delivery.</p>
+              <div class="pill">Productivity</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS (UPDATED: 3 real repos + GitHub button) -->
+      <section id="projects" class="section reveal">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-sub">From my GitHub profile.</p>
+            <span class="section-underline"></span>
+          </header>
+
+          <input id="projectSearch" class="input" type="search" placeholder="Filter by tech…" />
+          <div id="projectGrid" class="cards-3 repo-cards">
+            <!-- Repo 1 -->
+            <article class="proj-card" data-tech="HTML CSS">
+              <h3>your portfolio</h3>
+              <p> Responsive portfolio website built with HTML, CSS, and JavaScript.</p>
+              <p class="muted">HTML</p>
+              <div class="actions">
+                <a class="btn-repo" href="https://github.com/Rachid-BA/your-portfolio" target="_blank" rel="noopener" aria-label="Open portfolio repo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2 .7 2 1 .2 2.1-.8 2.1-.8-.3-.6-.5-1.2-.5-1.9 0-2 1.2-2.5 2.5-2.7-.9-.7-1.4-1.6-1.4-2.8 0-.6.2-1 .5-1.4-.1-.2-.6-1.3.1-2.8 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.9 5.6 17.9 6 17.9 6c.7 1.5.2 2.6.1 2.8.3.4.5.9.5 1.4 0 1.2-.5 2.1-1.4 2.8 1.3.2 2.5.7 2.5 2.7 0 1.5-.5 2.7-.5 3 0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                  Repo
+                </a>
+              </div>
+            </article>
+
+            <!-- Repo 2 -->
+            <article class="proj-card" data-tech="Python Django">
+              <h3>Alx_DjangoLearnLab</h3>
+              <p>A practice lab for mastering Django and Python backend development.</p>
+              <p class="muted">Python</p>
+              <div class="actions">
+                <a class="btn-repo" href="https://github.com/Rachid-BA/Alx_DjangoLearnLab" target="_blank" rel="noopener" aria-label="Open Alx_DjangoLearnLab repo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2 .7 2 1 .2 2.1-.8 2.1-.8-.3-.6-.5-1.2-.5-1.9 0-2 1.2-2.5 2.5-2.7-.9-.7-1.4-1.6-1.4-2.8 0-.6.2-1 .5-1.4-.1-.2-.6-1.3.1-2.8 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.9 5.6 17.9 6 17.9 6c.7 1.5.2 2.6.1 2.8.3.4.5.9.5 1.4 0 1.2-.5 2.1-1.4 2.8 1.3.2 2.5.7 2.5 2.7 0 1.5-.5 2.7-.5 3 0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                  Repo
+                </a>
+              </div>
+            </article>
+
+            <!-- Repo 3 -->
+            <article class="proj-card" data-tech="JavaScript React">
+              <h3>alx-fe-reactjs</h3>
+              <p>ReactJS learning projects demonstrating key frontend development concepts..</p>
+              <p class="muted">JavaScript</p>
+              <div class="actions">
+                <a class="btn-repo" href="https://github.com/Rachid-BA/alx-fe-reactjs" target="_blank" rel="noopener" aria-label="Open alx-fe-reactjs repo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2 .7 2 1 .2 2.1-.8 2.1-.8-.3-.6-.5-1.2-.5-1.9 0-2 1.2-2.5 2.5-2.7-.9-.7-1.4-1.6-1.4-2.8 0-.6.2-1 .5-1.4-.1-.2-.6-1.3.1-2.8 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C16.9 5.6 17.9 6 17.9 6c.7 1.5.2 2.6.1 2.8.3.4.5.9.5 1.4 0 1.2-.5 2.1-1.4 2.8 1.3.2 2.5.7 2.5 2.7 0 1.5-.5 2.7-.5 3 0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                  Repo
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section light-bg reveal">
+        <div class="container">
+          <header class="section-head">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-sub">Open to junior roles, freelance, and collaborations.</p>
+            <span class="section-underline"></span>
+          </header>
+
+          <div class="contact__grid">
+            <article class="contact-card">
+              <h3 class="contact-card__title">Direct contact</h3>
+              <ul class="contact-list" aria-label="Direct contact methods">
+                <li class="contact-item">
+                  <span class="contact-item__icon" aria-hidden="true">✉️</span>
+                  <a class="contact-link" href="mailto:Rachid.bakkass@mail.com?subject=Hello%20Rachid">Rachid.bakkass@mail.com</a>
+                  <button class="btn-copy" data-copy="Rachid.bakkass@mail.com" type="button">Copy</button>
+                </li>
+                <li class="contact-item">
+                  <span class="contact-item__icon" aria-hidden="true">📞</span>
+                  <a class="contact-link" href="tel:+212610711066">+212 6 10 71 10 66</a>
+                  <button class="btn-copy" data-copy="+212610711066" type="button">Copy</button>
+                </li>
+              </ul>
+            </article>
+
+            <article class="contact-card">
+              <h3 class="contact-card__title">Social & profiles</h3>
+              <div class="socials">
+                <a class="social-badge github" href="https://github.com/Rachid-BA" target="_blank" rel="noopener">GitHub</a>
+                <a class="social-badge linkedin" href="https://www.linkedin.com/in/rachid-bakkass-605b92190/" target="_blank" rel="noopener">LinkedIn</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="muted note">Tip: Prefer email or LinkedIn; phone for urgent matters. Replies within 24–48h.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© <span id="year"></span> Rachid Bakkass</div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
